@@ -1,0 +1,18 @@
+services:
+  wireshark:
+    build: .
+    image: meu-wireshark
+    container_name: wireshark-app
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Fortaleza
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./capturas:/config
+    shm_size: "1gb"
+    restart: unless-stopped
